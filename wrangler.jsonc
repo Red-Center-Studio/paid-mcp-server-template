@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "paid-mcp-server",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "vars": {
+    // "sandbox": simulated payments, nothing moves. "x402": real USDC to PAY_TO.
+    "TOLLBOOTH_MODE": "sandbox",
+    // Your own wallet address on Base. It is public, so it is not a secret.
+    "PAY_TO": "",
+    // "eip155:84532" = Base Sepolia (test USDC, free hosted settlement). "eip155:8453" = Base mainnet.
+    "NETWORK": "eip155:84532"
+    // Optional: "FACILITATOR_URL": "https://your-facilitator.example"
+  }
+  // Optional replay protection shared by every instance (see README, "Replay protection"):
+  // "d1_databases": [{ "binding": "DB", "database_name": "paid-mcp-nonces", "database_id": "<id>", "migrations_dir": "migrations" }]
+}

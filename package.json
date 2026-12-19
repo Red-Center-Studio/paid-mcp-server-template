@@ -1,0 +1,24 @@
+{
+  "name": "paid-mcp-server-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Cloudflare Workers MCP server that charges AI agents per tool call over x402 (USDC on Base). Free tools stay free.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@redcenterstudio/agent-tollbooth-edge": "^1.4.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260701.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0",
+    "wrangler": "^4.50.0"
+  }
+}
